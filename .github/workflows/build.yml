@@ -27,8 +27,24 @@ concurrency:
 
 jobs:
   build_push:
-    name: Build and push image
+    name: Build and push ${{ matrix.image_name }}
     runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        include:
+          - image_name: spy-bazzite-deck-gnome
+            base_image: ghcr.io/ublue-os/bazzite-deck-gnome:stable
+            image_desc: Bazzite Deck GNOME with some personal tweaks.
+          - image_name: spy-bazzite-gnome
+            base_image: ghcr.io/ublue-os/bazzite-gnome:stable
+            image_desc: Bazzite GNOME with some personal tweaks.
+
+    # These take precedence over the defaults in image-template.env
+    env:
+      IMAGE_NAME: ${{ matrix.image_name }}
+      BASE_IMAGE: ${{ matrix.base_image }}
+      IMAGE_DESC: ${{ matrix.image_desc }}
 
     permissions:
       contents: read
